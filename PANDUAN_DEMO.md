@@ -105,7 +105,9 @@ transaksi.
 3. Klik gambar kategori: **Hewan**, **Huruf**, **Angka**, atau **Bentuk**.
 4. Pada dialog **Pilih Cara Bermain**, pilih:
    - **Kuis Bergambar** - lihat gambar lalu pilih satu dari empat jawaban;
-   - **Tebak Kata** - isi huruf yang hilang.
+   - **Tebak Kata** - isi huruf yang hilang. Pilihan huruf yang tampil dibatasi
+     (jumlah huruf hilang + 2 pengecoh), misalnya 3 huruf hilang = 5 pilihan dan
+     5 huruf hilang = 7 pilihan, supaya anak tidak bingung dengan seluruh alfabet.
 5. Jawab lima soal. Setiap jawaban diberi umpan balik dan suara.
 6. Setelah selesai, halaman hasil menampilkan jumlah jawaban benar, bintang,
    poin sesi, total poin anak, dan peringkat terbaru. Poin sesi dihitung
@@ -117,8 +119,8 @@ transaksi.
    - **Soal Buatan Guru** - daftar soal kustom (kolom Kategori, Pertanyaan,
      Jawaban Benar, Gambar, Status) dengan tombol **Tambah Soal**, **Ubah**,
      **Hapus**.
-   - **Gambar Soal Bawaan** - ganti ilustrasi bawaan tiap kategori dengan gambar
-     lain (misalnya gambar harimau hasil unduhan).
+   - **Gambar Soal Bawaan** - ganti gambar bawaan tiap kategori dengan gambar
+     lain (misalnya foto kucing hasil unduhan).
 2. Pada dialog soal, isi kategori, pertanyaan, empat pilihan jawaban (tandai
    satu sebagai jawaban benar dengan tombol radio), fakta, dan gambar (opsional
    lewat **Pilih Gambar**).

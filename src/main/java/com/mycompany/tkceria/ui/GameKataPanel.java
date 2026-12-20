@@ -19,7 +19,6 @@ import java.awt.FlowLayout;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.GridLayout;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -38,7 +37,8 @@ import javax.swing.border.EmptyBorder;
  *
  * <p>Anak melihat gambar hewan atau bentuk, lalu mengisi huruf yang hilang.
  * Contoh: gambar kucing dengan pola {@code K _ _ _ _ _}. Anak memilih huruf
- * dari papan huruf, bukan memilih jawaban A/B/C/D seperti kuis biasa.</p>
+ * dari papan huruf terbatas (jumlah huruf hilang + 2 pengecoh), bukan memilih
+ * jawaban A/B/C/D seperti kuis biasa.</p>
  */
 public class GameKataPanel extends JPanel implements SesiPermainan {
 
@@ -51,7 +51,7 @@ public class GameKataPanel extends JPanel implements SesiPermainan {
     private final JLabel lblFeedback = new JLabel("Pilih huruf untuk mengisi kotak kosong.");
     private final PanelVisualSoal panelVisual = new PanelVisualSoal();
     private final PanelKata panelKata = new PanelKata();
-    private final JPanel panelHuruf = new JPanel(new GridLayout(3, 9, 6, 6));
+    private final JPanel panelHuruf = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
     private final PembelajaranService layanan = new PembelajaranService();
 
     private List<SoalKata> daftar;
@@ -220,12 +220,13 @@ public class GameKataPanel extends JPanel implements SesiPermainan {
 
     private void isiPapanHuruf() {
         panelHuruf.removeAll();
-        for (char c = 'A'; c <= 'Z'; c++) {
+        SoalKata soal = daftar.get(indeks);
+        for (char c : soal.pilihanHuruf()) {
             final char huruf = c;
             TombolBulat tombol = new TombolBulat(String.valueOf(c), Tema.KREM, Tema.TINTA);
-            tombol.setFont(Tema.tebal(14));
-            tombol.setRadius(12);
-            tombol.setPreferredSize(new Dimension(44, 40));
+            tombol.setFont(Tema.tebal(18));
+            tombol.setRadius(14);
+            tombol.setPreferredSize(new Dimension(58, 50));
             tombol.addActionListener(e -> pilihHuruf(huruf));
             panelHuruf.add(tombol);
         }

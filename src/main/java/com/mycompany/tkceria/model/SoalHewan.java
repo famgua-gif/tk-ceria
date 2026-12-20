@@ -1,5 +1,6 @@
 package com.mycompany.tkceria.model;
 
+import com.mycompany.tkceria.util.AsetGambar;
 import com.mycompany.tkceria.util.HewanArt;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
@@ -48,6 +49,8 @@ public class SoalHewan extends Pertanyaan {
 
     @Override
     public void gambarVisual(Graphics2D g, int lebar, int tinggi) {
-        HewanArt.gambar(g, hewan, 0, 0, lebar, tinggi);
+        if (!AsetGambar.gambarPas(g, hewan.getGambarBawaan(), 0, 0, lebar, tinggi)) {
+            HewanArt.gambar(g, hewan, 0, 0, lebar, tinggi);
+        }
     }
 }

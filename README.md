@@ -9,8 +9,12 @@ bank soal buatan guru, laporan dengan ekspor CSV/PDF, serta papan peringkat per 
 ## Fitur Utama
 
 - **Empat kategori belajar**: Hewan, Huruf, Angka, dan Bentuk.
+- **Delapan hewan bawaan** (kucing, anjing, kelinci, ikan, gajah, singa, burung, kura-kura)
+  memakai foto asli yang terbundel di dalam aplikasi untuk Kuis Bergambar dan Tebak Kata.
 - **Dua cara bermain**: Kuis Bergambar (pilihan ganda) dan Tebak Kata (mengisi huruf yang hilang).
-  Satu sesi terdiri dari lima soal dengan umpan balik langsung dan suara.
+  Satu sesi terdiri dari lima soal dengan umpan balik langsung dan suara. Di Tebak Kata,
+  pilihan huruf dibatasi menjadi jumlah huruf hilang + 2 pengecoh (misalnya 3 huruf hilang
+  = 5 pilihan, 5 huruf hilang = 7 pilihan) agar anak TK tidak bingung melihat seluruh alfabet.
 - **Tiga peran dengan hak akses berbeda** (tanpa Admin/Kasir/Transaksi):
 
   | Peran | Halaman yang tersedia |
@@ -80,9 +84,9 @@ Catatan:
 
 Folder `rilis/` berisi dua paket siap pakai untuk Windows 10/11 64-bit:
 
-- `rilis/TK-Ceria-Setup-1.0.0.exe` (42,3 MB) - installer per pengguna (tidak perlu
+- `rilis/TK-Ceria-Setup-1.0.0.exe` (42,2 MB) - installer per pengguna (tidak perlu
   hak administrator), membuat shortcut Desktop dan Start Menu.
-- `rilis/TK-Ceria-Portable-1.0.0.zip` (40,0 MB) - ekstrak, lalu jalankan
+- `rilis/TK-Ceria-Portable-1.0.0.zip` (39,5 MB) - ekstrak, lalu jalankan
   `TK Ceria/TK Ceria.exe`; tidak perlu instalasi.
 
 Database bersih, gambar, dan runtime Java sudah dibundel di dalam paket, sehingga
@@ -96,7 +100,7 @@ Folder `dist/` sudah berisi aplikasi siap pakai untuk dijalankan lewat JAR:
 
 ```text
 dist/
-  TK_CERIA.jar        617.188 byte  (kelas + assets, manifest Class-Path)
+  TK_CERIA.jar      1.218.884 byte  (kelas + assets, manifest Class-Path)
   lib/sqlite.jar     12.002.370 byte (sqlite-jdbc 3.53.4.0)
   lib/openpdf.jar     3.610.596 byte (OpenPDF 1.3.39)
   tkceria.db             90.112 byte (database bersih skema v5 + data demo)
@@ -241,15 +245,15 @@ Tangkapan layar diambil dari aplikasi yang berjalan dengan database showcase.
 |   |                              # EksporService, BankSoal, BankKata
 |   |-- ui/                        # LoginFrame, MainFrame, halaman AppPanel, dialog, Tema
 |   `-- util/                      # PasswordUtil, WaktuDB, Suara, AsetGambar, exception
-|-- src/main/resources/assets/     # gambar kategori (hewan, huruf, angka, bentuk)
-|-- src/test/java/com/mycompany/tkceria/   # 4 kelas JUnit 5 (25 test)
+|-- src/main/resources/assets/     # ikon kategori + folder hewan/ (8 foto bawaan)
+|-- src/test/java/com/mycompany/tkceria/   # 5 kelas JUnit 5 (28 test)
 `-- build/                         # artefak pengujian & harness (diabaikan Git)
 ```
 
 ## Dokumen
 
 - [docs/LAPORAN_PENGUJIAN.md](docs/LAPORAN_PENGUJIAN.md) - 18 skenario black-box,
-  perbaikan QA-01 s.d. QA-09 sebelum/sesudah, JUnit 5 (25/25), `QaUji` (78/78),
+  perbaikan QA-01 s.d. QA-09 sebelum/sesudah, JUnit 5 (28/28), `QaUji` (78/78),
   `LegacyUji` (28/28), dan perintah mengulang pengujian.
 - [docs/SKEMA_DATABASE.md](docs/SKEMA_DATABASE.md) - 8 tabel, relasi, indeks, catatan migrasi v4 -> v5.
 - [docs/CLASS_DIAGRAM.md](docs/CLASS_DIAGRAM.md) - pembagian lapisan dan class diagram Mermaid.
@@ -261,7 +265,7 @@ Tangkapan layar diambil dari aplikasi yang berjalan dengan database showcase.
 
 | Pengujian | Hasil |
 |---|---|
-| JUnit 5 (`PasswordUtilTest`, `WaktuDBTest`, `ModelValidasiTest`, `LayananIntegrasiTest`) | 25/25 lulus |
+| JUnit 5 (`PasswordUtilTest`, `WaktuDBTest`, `ModelValidasiTest`, `LayananIntegrasiTest`, `SoalKataTest`) | 28/28 lulus |
 | `QaUji` pada database baru | 78 lulus, 0 gagal |
 | `LegacyUji` pada salinan database v4 | 28 lulus, 0 gagal |
 | Pemeriksaan lapisan (`dao` tanpa Swing/AWT, `service` tanpa Swing, `ui` tanpa SQL) | 0 pelanggaran |

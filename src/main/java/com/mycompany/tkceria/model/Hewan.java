@@ -1,6 +1,7 @@
 package com.mycompany.tkceria.model;
 
 import java.awt.Color;
+import java.util.Locale;
 
 /** Hewan yang dipakai pada soal kategori Hewan. */
 public enum Hewan {
@@ -21,6 +22,8 @@ public enum Hewan {
             new Color(0x64B5F6), new Color(0xD8ECFF)),
     KURA_KURA("Kura-kura", "Kura-kura membawa rumahnya di punggung.",
             new Color(0x6BBF59), new Color(0xDDF3D6));
+
+    private static final String FOLDER_GAMBAR = "assets/hewan";
 
     private final String nama;
     private final String fakta;
@@ -48,5 +51,11 @@ public enum Hewan {
 
     public Color getWarnaAksen() {
         return warnaAksen;
+    }
+
+    /** Path relatif foto bawaan hewan, terbundel di dalam JAR. */
+    public String getGambarBawaan() {
+        String berkas = name().toLowerCase(Locale.ROOT).replace('_', '-') + ".jpg";
+        return FOLDER_GAMBAR + "/" + berkas;
     }
 }

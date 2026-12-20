@@ -24,6 +24,7 @@ public class SoalKata {
     private final String petunjuk;
     private final Pertanyaan gambar;
     private final String gambarPath;
+    private List<Integer> posisiTerbuka;
 
     private static final Random RANDOM = new Random();
 
@@ -73,10 +74,17 @@ public class SoalKata {
 
     /** Menghasilkan posisi huruf acak yang terbuka berdasarkan panjang kata. */
     public List<Integer> posisiTerbuka() {
+        if (posisiTerbuka == null) {
+            posisiTerbuka = hitungPosisiTerbuka();
+        }
+        return posisiTerbuka;
+    }
+
+    private List<Integer> hitungPosisiTerbuka() {
         List<Integer> hasil = new ArrayList<>();
         int n = kata.length();
         if (n == 0) {
-            return hasil;
+            return List.of();
         }
 
         // Tentukan berapa huruf yang akan dibuka
@@ -105,7 +113,41 @@ public class SoalKata {
 
         // Urutkan hasil agar tampilan lebih rapi
         Collections.sort(hasil);
-        return hasil;
+        return List.copyOf(hasil);
+    }
+
+    /**
+     * Pilihan huruf untuk papan tombol anak.
+     *
+     * <p>Jumlah tombol = jumlah huruf yang hilang + 2 huruf pengecoh, sehingga
+     * anak TK tidak melihat seluruh alfabet. Semua huruf yang dibutuhkan selalu
+     * tersedia (satu tombol per huruf unik dan bisa dipakai berulang).</p>
+     */
+    public List<Character> pilihanHuruf() {
+        List<Integer> buka = posisiTerbuka();
+        int hilang = kata.length() - buka.size();
+        List<Character> pilihan = new ArrayList<>();
+        for (int i = 0; i < kata.length(); i++) {
+            char c = kata.charAt(i);
+            if (!buka.contains(i) && !pilihan.contains(c)) {
+                pilihan.add(c);
+            }
+        }
+
+        List<Character> pengecoh = new ArrayList<>();
+        for (char c = 'A'; c <= 'Z'; c++) {
+            if (!pilihan.contains(c)) {
+                pengecoh.add(c);
+            }
+        }
+        Collections.shuffle(pengecoh, RANDOM);
+
+        int target = Math.min(26, Math.max(pilihan.size(), hilang + 2));
+        for (int i = 0; pilihan.size() < target && i < pengecoh.size(); i++) {
+            pilihan.add(pengecoh.get(i));
+        }
+        Collections.shuffle(pilihan, RANDOM);
+        return List.copyOf(pilihan);
     }
 
     /** Pola tampilan, misalnya {@code K _ _ _ _ _}. */

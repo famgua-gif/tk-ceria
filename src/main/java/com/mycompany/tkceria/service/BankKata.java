@@ -16,13 +16,12 @@ import java.util.List;
  * Bank kata untuk permainan tebak kata.
  *
  * <p>Setiap kata membawa gambar pendukung. Kategori hewan memakai foto asli
- * dari folder {@code assets/gambar-tebak}; bila foto tidak ditemukan, ilustrasi
- * Java2D bawaan yang dipakai agar permainan tetap jalan.</p>
+ * dari folder {@code assets/hewan} (terbundel di JAR); bila foto tidak
+ * ditemukan, ilustrasi Java2D bawaan yang dipakai agar permainan tetap jalan.</p>
  */
 public final class BankKata {
 
     public static final int KATA_PER_SESI = 5;
-    public static final String FOLDER = "assets/gambar-tebak";
 
     private BankKata() {
     }
@@ -44,11 +43,14 @@ public final class BankKata {
         }
         switch (kategori) {
             case HEWAN -> {
-                hasil.add(hewan(Hewan.KUCING, "kucing.jfif", "Suaranya meong, suka makan ikan."));
-                hasil.add(hewan(Hewan.GAJAH, "gajah.jfif", "Badannya besar dan punya belalai."));
-                hasil.add(hewan(Hewan.IKAN, "ikan.jfif", "Hidup di air dan bernapas dengan insang."));
-                hasil.add(hewan(Hewan.BURUNG, "burung.jfif", "Terbang tinggi menggunakan sayap."));
-                hasil.add(hewan(Hewan.KURA_KURA, "kura-kura.jfif", "Jalan pelan dan membawa rumah di punggung."));
+                hasil.add(hewan(Hewan.KUCING, "Suaranya meong, suka makan ikan."));
+                hasil.add(hewan(Hewan.ANJING, "Setia menjaga rumah dan suka menggonggong."));
+                hasil.add(hewan(Hewan.KELINCI, "Suka melompat dan makan wortel."));
+                hasil.add(hewan(Hewan.IKAN, "Hidup di air dan bernapas dengan insang."));
+                hasil.add(hewan(Hewan.GAJAH, "Badannya besar dan punya belalai."));
+                hasil.add(hewan(Hewan.SINGA, "Rajanya hutan, suka mengaum."));
+                hasil.add(hewan(Hewan.BURUNG, "Terbang tinggi menggunakan sayap."));
+                hasil.add(hewan(Hewan.KURA_KURA, "Jalan pelan dan membawa rumah di punggung."));
             }
             case BENTUK -> {
                 hasil.add(bentuk(Bentuk.LINGKARAN, "Bentuknya bulat, tidak punya sudut."));
@@ -75,20 +77,16 @@ public final class BankKata {
         return hasil;
     }
 
-    private static SoalKata hewan(Hewan hewan, String berkas, String petunjuk) {
+    private static SoalKata hewan(Hewan hewan, String petunjuk) {
         Pertanyaan art = SoalHewan.buat(hewan);
-        String path = path(berkas);
-        return new SoalKata(KategoriBelajar.HEWAN, hewan.getNama(), petunjuk, art, path);
+        String path = hewan.getGambarBawaan();
+        return new SoalKata(KategoriBelajar.HEWAN, hewan.getNama(), petunjuk, art,
+                AsetGambar.ada(path) ? path : "");
     }
 
     private static SoalKata bentuk(Bentuk bentuk, String petunjuk) {
         Pertanyaan art = SoalBentuk.buat(bentuk);
         String kata = bentuk.getNama().replace(" ", "");
         return new SoalKata(KategoriBelajar.BENTUK, kata, petunjuk, art, "");
-    }
-
-    private static String path(String berkas) {
-        String relatif = FOLDER + "/" + berkas;
-        return AsetGambar.ada(relatif) ? relatif : "";
     }
 }

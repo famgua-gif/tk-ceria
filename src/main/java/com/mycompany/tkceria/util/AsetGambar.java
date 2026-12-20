@@ -6,6 +6,7 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -23,7 +24,8 @@ import javax.imageio.ImageIO;
  * database. Yang disimpan di database hanya path relatifnya, sehingga proyek
  * tetap bisa dipindah tanpa kehilangan gambar. Paket rilis memakai
  * {@code -Dtkceria.data=<folder aplikasi>} agar path tetap benar dari direktori
- * kerja mana pun.</p>
+ * kerja mana pun. Gambar bawaan yang terbundel di dalam JAR juga dibaca lewat
+ * classpath bila tidak ada di folder data.</p>
  */
 public final class AsetGambar {
 
@@ -93,7 +95,13 @@ public final class AsetGambar {
     }
 
     public static boolean ada(String path) {
-        return !path.isBlank() && Files.isRegularFile(path(path));
+        if (path == null || path.isBlank()) {
+            return false;
+        }
+        if (Files.isRegularFile(path(path))) {
+            return true;
+        }
+        return AsetGambar.class.getResource("/" + path) != null;
     }
 
     /** Membaca gambar apa adanya, dengan cache agar tidak disk baca berulang. */
@@ -106,7 +114,16 @@ public final class AsetGambar {
             return gambar;
         }
         try {
-            gambar = ImageIO.read(path(path).toFile());
+            File berkas = path(path).toFile();
+            if (berkas.isFile()) {
+                gambar = ImageIO.read(berkas);
+            } else {
+                try (InputStream in = AsetGambar.class.getResourceAsStream("/" + path)) {
+                    if (in != null) {
+                        gambar = ImageIO.read(in);
+                    }
+                }
+            }
             if (gambar != null) {
                 CACHE.put(path, gambar);
             }
@@ -134,6 +151,22 @@ public final class AsetGambar {
         g.drawImage(asli.getScaledInstance(w, h, Image.SCALE_SMOOTH), 0, 0, null);
         g.dispose();
         return hasil;
+    }
+
+    /** Menggambar gambar agar muat di kotak tanpa merusak proporsi. */
+    public static boolean gambarPas(Graphics2D g, String path, int x, int y,
+            int lebar, int tinggi) {
+        BufferedImage asli = muat(path);
+        if (asli == null) {
+            return false;
+        }
+        BufferedImage pas = sesuaikan(asli, lebar, tinggi);
+        if (pas == null) {
+            return false;
+        }
+        g.drawImage(pas, x + (lebar - pas.getWidth()) / 2,
+                y + (tinggi - pas.getHeight()) / 2, null);
+        return true;
     }
 
     public static void kosongkanCache() {

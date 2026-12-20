@@ -42,8 +42,8 @@ import javax.swing.table.DefaultTableModel;
  * Halaman guru untuk mengelola isi permainan.
  *
  * <p>Ada dua pekerjaan di sini. Pertama, guru menulis soal sendiri lengkap
- * dengan gambar. Kedua, guru mengganti ilustrasi bawaan (misalnya gambar
- * harimau) dengan gambar hasil unduhan. Keduanya langsung berpengaruh pada
+ * dengan gambar. Kedua, guru mengganti gambar bawaan (misalnya foto kucing)
+ * dengan gambar hasil unduhan. Keduanya langsung berpengaruh pada
  * permainan anak tanpa mengubah kode program.</p>
  */
 public class KelolaSoalPanel extends AppPanel {

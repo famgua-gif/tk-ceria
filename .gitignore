@@ -1,0 +1,11 @@
+# Artefak build & pengujian lokal
+build/
+target/
+*.log
+*.class
+.idea/
+*.iml
+nbproject/private/
+
+# Folder aplikasi hasil ekstrak; paket rilis ada di rilis/*.zip & *.exe
+rilis/windows/
